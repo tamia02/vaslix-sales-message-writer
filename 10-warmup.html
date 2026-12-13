@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mailbox Warm-up Manager - Free Tool by Vaslix</title>
+<meta name="description" content="Track your own mailbox warm-up: check which email authentication records are published, set your own gradual sending plan, and log daily sends and replies. Nothing is sent for you. Free by Vaslix.">
+<link rel="canonical" href="https://sales.vaslix.com/warmup">
+<meta property="og:title" content="Mailbox Warm-up Manager - free by Vaslix">
+<meta property="og:description" content="Check published email authentication records, plan your own gradual sending, and log daily sends and replies. Nothing is sent for you.">
+<meta property="og:url" content="https://sales.vaslix.com/warmup">
+<meta property="og:type" content="website">
+<style>
+  :root { --violet:#5b3df5; --violet-dark:#4a2fd6; --violet-tint:#efeaff; --pearl:#f6f5fb; --ink:#110e24; --gray-700:#374151; --gray-500:#6b7280; --gray-400:#9ca3af; --gray-300:#d1d5db; --gray-200:#e5e7eb; --amber-bg:#fffbeb; --amber-border:#fde68a; --amber-text:#92400e; --green-bg:#ecfdf5; --green-border:#a7f3d0; --green-text:#065f46; --red-bg:#fef2f2; --red-border:#fecaca; --red-text:#991b1b; --radius:10px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--pearl); color:var(--ink); line-height:1.55; }
+  header { background:#fff; border-bottom:1px solid var(--gray-200); padding:14px 20px; }
+  header .inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { font-size:1.15rem; font-weight:800; }
+  header h1 span { color:var(--violet); }
+  header .tag { font-size:.78rem; color:var(--gray-500); }
+  header a.back { font-size:.78rem; color:var(--violet-dark); font-weight:600; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px 60px; }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px; margin-bottom:24px; }
+  .card h2 { font-size:.72rem; letter-spacing:.08em; color:var(--violet); text-transform:uppercase; margin-bottom:4px; }
+  .flow-intro { font-size:1.15rem; font-weight:700; margin:2px 0 8px; }
+  .hint { font-size:.8rem; color:var(--gray-500); margin-bottom:12px; }
+  label { display:block; font-size:.82rem; font-weight:600; color:var(--gray-700); margin:12px 0 4px; }
+  input[type=text], input[type=email], input[type=number], input[type=date], textarea, select { width:100%; padding:9px 10px; border:1px solid var(--gray-300); border-radius:7px; font:inherit; font-size:.9rem; background:#fff; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--violet-tint); border-color:var(--violet); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .btn { background:var(--violet); color:#fff; border:none; border-radius:999px; padding:6px 14px; font-size:.78rem; font-weight:600; cursor:pointer; }
+  .btn:hover { background:var(--violet-dark); }
+  .btn.ghost { background:#fff; color:var(--violet-dark); border:1px solid var(--violet); }
+  .btn.danger { background:#fff; color:var(--red-text); border:1px solid var(--red-border); }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  .empty { border:1px dashed var(--gray-300); border-radius:var(--radius); padding:22px; color:var(--gray-400); font-size:.88rem; text-align:center; }
+  .mb-card { border:1px solid var(--gray-200); border-radius:var(--radius); margin-top:14px; overflow:hidden; }
+  .mb-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 14px; background:var(--violet-tint); }
+  .mb-head .who { font-size:.85rem; font-weight:700; color:var(--violet-dark); overflow-wrap:anywhere; }
+  .mb-head .who small { display:block; font-weight:500; color:var(--gray-500); }
+  .mb-body { padding:14px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+  .chip { font-size:.72rem; font-weight:600; border-radius:999px; padding:3px 10px; border:1px solid var(--gray-300); color:var(--gray-500); }
+  .chip.ok { background:var(--green-bg); border-color:var(--green-border); color:var(--green-text); }
+  .chip.miss { background:var(--red-bg); border-color:var(--red-border); color:var(--red-text); }
+  .chip.unk { background:var(--amber-bg); border-color:var(--amber-border); color:var(--amber-text); }
+  .record { font-size:.72rem; color:var(--gray-500); background:var(--pearl); border-radius:7px; padding:6px 8px; margin:4px 0; overflow-wrap:anywhere; }
+  .notice { font-size:.8rem; border-radius:7px; padding:8px 10px; margin-top:10px; }
+  .notice.amber { background:var(--amber-bg); border:1px solid var(--amber-border); color:var(--amber-text); }
+  .notice.red { background:var(--red-bg); border:1px solid var(--red-border); color:var(--red-text); }
+  .notice.green { background:var(--green-bg); border:1px solid var(--green-border); color:var(--green-text); }
+  table.log { border-collapse:collapse; width:100%; font-size:.78rem; margin-top:8px; }
+  table.log th, table.log td { border-bottom:1px solid var(--gray-200); padding:6px; text-align:left; }
+  table.log th { background:var(--violet-tint); color:var(--violet-dark); }
+  table.log input[type=number] { width:72px; padding:4px 6px; font-size:.8rem; }
+  table.log input[type=checkbox] { width:auto; }
+  table.log select { padding:4px 6px; font-size:.78rem; }
+  .rules { font-size:.8rem; color:var(--gray-500); margin-top:14px; padding-top:12px; border-top:1px dashed var(--gray-300); }
+  .rules li { margin-left:18px; margin-bottom:4px; }
+  .footer-note { text-align:center; font-size:.75rem; color:var(--gray-400); margin-top:10px; }
+  details { margin:10px 0; }
+  summary { cursor:pointer; font-size:.8rem; color:var(--violet-dark); font-weight:600; }
+  [hidden] { display:none !important; }
+  @media (max-width:480px){ .row { grid-template-columns:1fr; } .logwrap { overflow-x:auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>Mailbox Warm-up <span>Manager</span></h1>
+    <div class="tag">Free tool by Vaslix · Never sends anything · <a class="back" href="https://sales.vaslix.com/">Sales Message Writer</a></div>
+  </div>
+</header>
+<main>
+
+<section class="card">
+  <h2>What this does and does not do</h2>
+  <p class="flow-intro">A tracker for warming up your own mailboxes, by hand.</p>
+  <p class="hint">
+    This page never sends email and never connects to your mailboxes. It helps you do three things yourself:
+    check which email authentication records are <b>published</b> for a domain, write down your own gradual sending plan,
+    and log what you actually sent and what came back.
+  </p>
+  <ul class="rules">
+    <li>No automatic sending, no fake replies, no warm-up pools. Automated warm-up services risk your accounts.</li>
+    <li>A published SPF, DKIM or DMARC record is not proof that your mail passes authentication. Receiving servers check every message.</li>
+    <li>Nobody can guarantee inbox placement. Real replies from real people build reputation; volume alone does not.</li>
+    <li>Mailboxes on the same domain share that domain's reputation. One careless sender can hurt all of them.</li>
+    <li>Your email addresses, plans and daily logs stay in this browser only. Domain names you check are looked up at a public DNS service (see below).</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="readyHeading">
+  <h2 id="readyHeading">Readiness checklist</h2>
+  <p class="hint">Tick these off yourself before you send anything to anyone. This list is a self-check only: nothing on this page sends email, connects to a mailbox, or changes a setting.</p>
+  <ul class="rules">
+    <li><label><input type="checkbox" disabled> SPF, DKIM and DMARC are published for the domain, and you have read what each record actually says.</label></li>
+    <li><label><input type="checkbox" disabled> The mailbox has a real signature: your name, what you do, and a postal address where the law requires one.</label></li>
+    <li><label><input type="checkbox" disabled> The first week's volume is written down and small, and it grows only if replies are real.</label></li>
+    <li><label><input type="checkbox" disabled> Every recipient has a lawful reason to hear from you, and you can say what it is.</label></li>
+    <li><label><input type="checkbox" disabled> A working opt-out exists, and you will honour it the same day.</label></li>
+    <li><label><input type="checkbox" disabled> You know who reads the replies, and when.</label></li>
+  </ul>
+  <p class="hint">This checklist is a reminder, not a guarantee. Published records do not prove delivery, and no plan can promise inbox placement.</p>
+</section>
+
+<section class="card" aria-labelledby="mbHeading">
+  <h2 id="mbHeading">1. Your mailboxes</h2>
+  <p class="hint">Add the mailboxes you are warming up. A label helps you tell them apart (for example, "old Gmail" or "sales domain"). Stored only in this browser.</p>
+  <div class="row">
+    <div><label for="mbLabel">Label</label><input type="text" id="mbLabel" maxlength="60" placeholder="Main Gmail"></div>
+    <div><label for="mbEmail">Email address</label><input type="email" id="mbEmail" maxlength="120" placeholder="name@example.com"></div>
+  </div>
+  <div class="actions"><button class="btn" id="mbAdd" type="button">Add mailbox</button></div>
+  <div id="mbError" class="notice red" hidden></div>
+  <div id="mbList"></div>
+</section>
+
+<section class="card" aria-labelledby="guideHeading">
+  <h2 id="guideHeading">2. Your plan, your numbers</h2>
+  <p class="hint">
+    There is no universal safe daily volume. What is reasonable depends on your mailbox's history, your provider and how recipients respond.
+    Set your own target per mailbox above, start lower than feels necessary, and send real emails to people likely to reply.
+    Review weekly. Hold or lower your plan whenever you see bounces, spam complaints, or replies drying up.
+    Providers also enforce their own daily limits (for example Gmail and Google Workspace have per-account caps), and those caps are ceilings, not targets.
+  </p>
+</section>
+
+<section class="card" aria-labelledby="dataHeading">
+  <h2 id="dataHeading">3. Your data</h2>
+  <p class="hint">Everything on this page is stored only in this browser's local storage. Export a copy before clearing browser data or switching devices.</p>
+  <div class="actions">
+    <button class="btn ghost" id="expBtn" type="button">Export backup (JSON)</button>
+    <button class="btn ghost" id="impBtn" type="button">Import backup</button>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+    <button class="btn danger" id="wipeBtn" type="button">Erase everything on this device</button>
+  </div>
+  <div id="dataMsg" class="notice amber" hidden></div>
+</section>
+
+<p class="footer-note">Warm-up Manager by Vaslix · nothing is sent, connected or uploaded · setup checks use public DNS over HTTPS</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var LS = 'vaslix-warmup-v1';
+var state = load() || { mailboxes: [] };
+
+function load(){ try { var s = localStorage.getItem(LS); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){ showDataMsg('Could not save to this browser. Export a backup to keep your data.'); } }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function uid(){ return 'mb' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function lastDays(n){ var out=[]; for(var i=n-1;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); } return out; }
+
+/* ---------- DNS over HTTPS ---------- */
+async function doh(name, type){
+  var url = 'https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type;
+  try {
+    var r = await fetch(url);
+    if (r.ok) return await r.json();
+  } catch(e) {}
+  var r2 = await fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type, { headers: { 'accept': 'application/dns-json' } });
+  if (!r2.ok) throw new Error('dns-unreachable');
+  return await r2.json();
+}
+function txtRecords(res){ return (res.Answer || []).filter(function(a){ return a.type === 16; }).map(function(a){ return String(a.data || '').replace(/"/g, ''); }); }
+function guessProvider(mxHosts){
+  var s = (mxHosts || []).join(' ').toLowerCase();
+  if (!s) return null;
+  if (s.indexOf('google.com') !== -1 || s.indexOf('googlemail') !== -1) return 'Google (Gmail / Workspace)';
+  if (s.indexOf('outlook.com') !== -1 || s.indexOf('protection.outlook') !== -1) return 'Microsoft (Outlook / 365)';
+  if (s.indexOf('zoho') !== -1) return 'Zoho Mail';
+  if (s.indexOf('proton') !== -1) return 'Proton Mail';
+  if (s.indexOf('yandex') !== -1) return 'Yandex';
+  if (s.indexOf('hostinger') !== -1) return 'Hostinger email';
+  if (s.indexOf('privateemail') !== -1) return 'Namecheap Private Email';
+  if (s.indexOf('secureserver') !== -1) return 'GoDaddy email';
+  return null;
+}
+
+var DKIM_SELECTORS = ['google','selector1','selector2','default','mail','k1','s1','s2','dkim','zoho','smtp','mandrill','20230601','20210112'];
+
+async function checkDomain(domain){
+  var out = { at: new Date().toISOString(), mx: null, provider: null, spf: null, dmarc: null, dkim: null };
+  try {
+    var mx = await doh(domain, 'MX');
+    out.mx = (mx.Answer || []).map(function(a){ return a.data; });
+    out.provider = guessProvider(out.mx);
+  } catch(e) { out.mx = null; }
+  try {
+    var t = await doh(domain, 'TXT');
+    var spf = txtRecords(t).find(function(x){ return /^v=spf1/i.test(x); });
+    out.spf = spf ? { published: true, record: spf } : { published: false };
+  } catch(e) { out.spf = { published: null }; }
+  try {
+    var d = await doh('_dmarc.' + domain, 'TXT');
+    var dm = txtRecords(d).find(function(x){ return /^v=DMARC1/i.test(x); });
+    if (dm) {
+      var m = dm.match(/(?:^|;\s*)p\s*=\s*(none|quarantine|reject)/i);
+      out.dmarc = { published: true, record: dm, policy: m ? m[1].toLowerCase() : null };
+    } else { out.dmarc = { published: false }; }
+  } catch(e) { out.dmarc = { published: null }; }
+  var dkim = { found: [], checked: DKIM_SELECTORS.slice(), incomplete: false };
+  for (var i = 0; i < DKIM_SELECTORS.length; i++) {
+    try {
+      var k = await doh(DKIM_SELECTORS[i] + '._domainkey.' + domain, 'TXT');
+      var hit = txtRecords(k).some(function(x){ return /v=DKIM1/i.test(x) || /(^|;|\s)p=/.test(x); });
+      if (hit) dkim.found.push(DKIM_SELECTORS[i]);
+    } catch(e) { dkim.incomplete = true; break; }
+  }
+  out.dkim = dkim;
+  return out;
+}
+
+/* ---------- Mailboxes ---------- */
+function addMailbox(){
+  var label = $('mbLabel').value.trim();
+  var email = $('mbEmail').value.trim().toLowerCase();
+  var err = $('mbError'); err.hidden = true;
+  var m = email.match(/^[^\s@]+@([^\s@]+\.[^\s@]+)$/);
+  if (!m) { err.textContent = 'Enter a full email address like name@example.com.'; err.hidden = false; return; }
+  var domain = m[1];
+  if (state.mailboxes.some(function(b){ return b.email === email; })) { err.textContent = 'That mailbox is already added.'; err.hidden = false; return; }
+  state.mailboxes.push({ id: uid(), label: label || email, email: email, domain: domain, checks: null, plan: { target: '', startDate: '', note: '' }, log: {} });
+  $('mbLabel').value = ''; $('mbEmail').value = '';
+  save(); render();
+}
+function removeMailbox(id){
+  state.mailboxes = state.mailboxes.filter(function(b){ return b.id !== id; });
+  save(); render();
+}
+function mailbox(id){ return state.mailboxes.find(function(b){ return b.id === id; }); }
+
+async function runCheck(id, btn){
+  var b = mailbox(id); if (!b) return;
+  btn.disabled = true; btn.textContent = 'Checking...';
+  try {
+    b.checks = await checkDomain(b.domain);
+    save();
+  } catch(e) {
+    b.checks = { at: new Date().toISOString(), unreachable: true };
+  }
+  btn.disabled = false; btn.textContent = 'Run setup check';
+  render();
+}
+
+/* ---------- Rendering ---------- */
+function chip(cls, text){ return '<span class="chip ' + cls + '">' + esc(text) + '</span>'; }
+
+function checksHtml(b){
+  if (!b.checks) return '<p class="hint">Not checked yet.</p>';
+  var c = b.checks;
+  if (c.unreachable) return '<div class="notice red">The public DNS service could not be reached. Check your internet connection and try again.</div>';
+  var h = '<div class="chips">';
+  if (c.spf) {
+    h += c.spf.published === true ? chip('ok', 'SPF record published') : c.spf.published === false ? chip('miss', 'No SPF record found') : chip('unk', 'SPF: could not check');
+  }
+  if (c.dmarc) {
+    h += c.dmarc.published === true ? chip('ok', 'DMARC published' + (c.dmarc.policy ? ' (' + c.dmarc.policy + ')' : '')) : c.dmarc.published === false ? chip('miss', 'No DMARC record found') : chip('unk', 'DMARC: could not check');
+  }
+  if (c.dkim) {
+    if (c.dkim.found.length) h += chip('ok', 'DKIM record found (' + c.dkim.found.join(', ') + ')');
+    else h += chip('unk', c.dkim.incomplete ? 'DKIM: check incomplete' : 'DKIM: not detected');
+  }
+  h += '</div>';
+  if (c.provider) h += '<p class="hint">Mail for this domain appears to be hosted by: <b>' + esc(c.provider) + '</b></p>';
+  if (c.spf && c.spf.record) h += '<div class="record">SPF: ' + esc(c.spf.record) + '</div>';
+  if (c.dmarc && c.dmarc.record) h += '<div class="record">DMARC: ' + esc(c.dmarc.record) + '</div>';
+  h += '<p class="hint">Published records are a starting point, not proof your mail passes authentication. Receiving servers verify every message, and your sending behavior matters more than any record.</p>';
+  if (c.dkim && !c.dkim.found.length) {
+    h += '<p class="hint">DKIM uses a selector name chosen by your mail provider. This page tried the common selectors (' + esc(c.dkim.checked.join(', ')) + ') and found none. That does not mean DKIM is missing - check the exact selector in your mail provider\'s settings.</p>';
+  }
+  h += '<p class="hint">Checked ' + esc(new Date(c.at).toLocaleString()) + '.</p>';
+  return h;
+}
+
+function recentIssueDays(b){
+  var days = lastDays(7), n = 0;
+  days.forEach(function(d){ var e = b.log[d]; if (e && e.issues && e.issues !== 'none') n++; });
+  return n;
+}
+
+function logHtml(b){
+  var days = lastDays(14);
+  var h = '<div class="logwrap"><table class="log"><thead><tr><th>Day</th><th>Sent</th><th>Got replies</th><th>Problems seen</th></tr></thead><tbody>';
+  days.forEach(function(d){
+    var e = b.log[d] || {};
+    h += '<tr><td>' + esc(d) + '</td>' +
+      '<td><input type="number" min="0" max="100000" data-mb="' + b.id + '" data-day="' + d + '" data-field="sent" value="' + (e.sent != null ? e.sent : '') + '" placeholder="0"></td>' +
+      '<td><input type="checkbox" data-mb="' + b.id + '" data-day="' + d + '" data-field="replies"' + (e.replies ? ' checked' : '') + '></td>' +
+      '<td><select data-mb="' + b.id + '" data-day="' + d + '" data-field="issues">' +
+        '<option value="none"' + (!e.issues || e.issues === 'none' ? ' selected' : '') + '>none</option>' +
+        '<option value="bounces"' + (e.issues === 'bounces' ? ' selected' : '') + '>bounces</option>' +
+        '<option value="complaints"' + (e.issues === 'complaints' ? ' selected' : '') + '>spam complaints</option>' +
+        '<option value="blocks"' + (e.issues === 'blocks' ? ' selected' : '') + '>sending blocked/limited</option>' +
+      '</select></td></tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function render(){
+  var list = $('mbList');
+  if (!state.mailboxes.length) { list.innerHTML = '<div class="empty">No mailboxes yet. Add your first one above.</div>'; return; }
+  var h = '';
+  state.mailboxes.forEach(function(b){
+    var issueDays = recentIssueDays(b);
+    h += '<div class="mb-card"><div class="mb-head"><div class="who">' + esc(b.label) + '<small>' + esc(b.email) + '</small></div>' +
+      '<div><button class="btn danger" data-del="' + b.id + '" type="button">Remove</button></div></div><div class="mb-body">';
+
+    h += '<h2>Setup check for ' + esc(b.domain) + '</h2>' +
+      '<p class="hint">Pressing the button asks Google\'s public DNS service about the domain <b>' + esc(b.domain) + '</b> (Cloudflare\'s DNS is used only if Google is unreachable). The domain name is visible to that DNS service. Your email address and logs are never sent anywhere.</p>' +
+      '<div class="actions" style="margin:8px 0"><button class="btn ghost" data-check="' + b.id + '" type="button">Run setup check</button></div>' +
+      '<div id="checks-' + b.id + '">' + checksHtml(b) + '</div>';
+
+    h += '<h2 style="margin-top:14px">Plan</h2>' +
+      '<div class="row"><div><label>Started / starting on</label><input type="date" data-plan="' + b.id + '" data-pf="startDate" value="' + esc(b.plan.startDate) + '"></div>' +
+      '<div><label>My current daily target (I decide this)</label><input type="number" min="0" max="100000" data-plan="' + b.id + '" data-pf="target" value="' + esc(b.plan.target) + '" placeholder="your own number"></div></div>' +
+      '<label>Plan notes (who I am writing to, when I will review)</label><input type="text" maxlength="300" data-plan="' + b.id + '" data-pf="note" value="' + esc(b.plan.note) + '" placeholder="e.g. past clients first, review every Sunday">';
+
+    if (issueDays > 0) {
+      h += '<div class="notice red">You logged problems on ' + issueDays + ' of the last 7 days. Hold or lower your sending until you know why.</div>';
+    } else if (b.plan.startDate) {
+      h += '<div class="notice green">No problems logged in the last 7 days. Review before raising any target; gradual beats fast.</div>';
+    }
+
+    h += '<details><summary>Daily log (last 14 days)</summary>' + logHtml(b) + '</details>';
+    h += '</div></div>';
+  });
+  list.innerHTML = h;
+}
+
+/* ---------- Data tools ---------- */
+function showDataMsg(t){ var d = $('dataMsg'); d.textContent = t; d.hidden = !t; }
+function exportJson(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'warmup-backup-' + todayStr() + '.json';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function importJson(file){
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var data = JSON.parse(r.result);
+      if (!data || !Array.isArray(data.mailboxes)) throw new Error('shape');
+      state = data; save(); render();
+      showDataMsg('Backup imported.');
+    } catch(e) { showDataMsg('That file is not a valid warm-up backup.'); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- Events ---------- */
+$('mbAdd').addEventListener('click', addMailbox);
+$('expBtn').addEventListener('click', exportJson);
+$('impBtn').addEventListener('click', function(){ $('impFile').click(); });
+$('impFile').addEventListener('change', function(){ if (this.files[0]) importJson(this.files[0]); this.value=''; });
+$('wipeBtn').addEventListener('click', function(){
+  state = { mailboxes: [] };
+  try { localStorage.removeItem(LS); } catch(e) {}
+  render(); showDataMsg('Erased from this device.');
+});
+$('mbList').addEventListener('click', function(ev){
+  var del = ev.target.getAttribute('data-del');
+  var chk = ev.target.getAttribute('data-check');
+  if (del) removeMailbox(del);
+  if (chk) runCheck(chk, ev.target);
+});
+$('mbList').addEventListener('change', function(ev){
+  var t = ev.target;
+  var pid = t.getAttribute('data-plan');
+  if (pid) {
+    var b = mailbox(pid); if (!b) return;
+    b.plan[t.getAttribute('data-pf')] = t.value;
+    save(); render(); return;
+  }
+  var mid = t.getAttribute('data-mb');
+  if (mid) {
+    var b2 = mailbox(mid); if (!b2) return;
+    var day = t.getAttribute('data-day'), field = t.getAttribute('data-field');
+    var e = b2.log[day] || {};
+    if (field === 'sent') e.sent = t.value === '' ? null : Math.max(0, parseInt(t.value, 10) || 0);
+    else if (field === 'replies') e.replies = t.checked;
+    else if (field === 'issues') e.issues = t.value;
+    b2.log[day] = e;
+    save(); render();
+  }
+});
+
+render();
+if (location.hash === '#openlog') { document.querySelectorAll('details').forEach(function(d){ d.open = true; }); }
+})();
+</script>
+</body>
+</html>
