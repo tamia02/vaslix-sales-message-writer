@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Message Writer - Free Tool by Vaslix</title>
+<meta name="description" content="Write a first sales email and two follow-ups, or a short WhatsApp or Instagram message, from a few details about your offer. Draft only: you review and send it yourself. Free by Vaslix.">
+<link rel="canonical" href="https://sales.vaslix.com/">
+<meta property="og:title" content="Sales Message Writer - free by Vaslix">
+<meta property="og:description" content="Write a first sales email and two follow-ups, or a short WhatsApp or Instagram message, from a few details about your offer. Draft only: you review and send it yourself. Free by Vaslix.">
+<meta property="og:url" content="https://sales.vaslix.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": ["SoftwareApplication", "WebApplication"],
+"name": "Sales Message Writer",
+"url": "https://sales.vaslix.com/",
+"description": "Write a first sales email and two follow-ups, or a short WhatsApp or Instagram message, from a few details about your offer. Draft only: you review and send it yourself. Free by Vaslix.",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Any (web browser)",
+"offers": { "@type": "Offer", "price": "0" }
+}
+</script>
+<style>
+  :root { --violet:#5b3df5; --violet-dark:#4a2fd6; --violet-tint:#efeaff; --pearl:#f6f5fb; --ink:#110e24; --gray-700:#374151; --gray-500:#6b7280; --gray-400:#9ca3af; --gray-300:#d1d5db; --gray-200:#e5e7eb; --amber-bg:#fffbeb; --amber-border:#fde68a; --amber-text:#92400e; --radius:10px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--pearl); color:var(--ink); line-height:1.55; }
+  header { background:#fff; border-bottom:1px solid var(--gray-200); padding:14px 20px; }
+  header .inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { font-size:1.15rem; font-weight:800; }
+  header h1 span { color:var(--violet); }
+  header .tag { font-size:.78rem; color:var(--gray-500); }
+  header a.navlink { font-size:.78rem; color:var(--violet-dark); font-weight:600; text-decoration:none; white-space:nowrap; }
+  header a.navlink:hover { text-decoration:underline; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px 60px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px; }
+  .card h2 { font-size:.72rem; letter-spacing:.08em; color:var(--gray-500); text-transform:uppercase; margin-bottom:4px; }
+  .card .hint { font-size:.8rem; color:var(--gray-500); margin-bottom:12px; }
+  label { display:block; font-size:.82rem; font-weight:600; color:var(--gray-700); margin:12px 0 4px; }
+  input[type=text], input[type=email], input[type=password], textarea, select { width:100%; padding:9px 10px; border:1px solid var(--gray-300); border-radius:7px; font:inherit; font-size:.9rem; background:#fff; }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--violet-tint); border-color:var(--violet); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .draft { border:1px solid var(--gray-200); border-radius:var(--radius); margin-bottom:14px; overflow:hidden; }
+  .draft-head { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--violet-tint); font-size:.78rem; font-weight:700; color:var(--violet-dark); }
+  .draft-head .when { font-weight:500; color:var(--gray-500); }
+  .draft-body { padding:14px; font-size:.9rem; white-space:pre-wrap; }
+  .btn { background:var(--violet); color:#fff; border:none; border-radius:999px; padding:6px 14px; font-size:.78rem; font-weight:600; cursor:pointer; }
+  .btn:hover { background:var(--violet-dark); }
+  .btn.ghost { background:#fff; color:var(--violet-dark); border:1px solid var(--violet); }
+  .btn.big { display:block; width:100%; padding:11px; font-size:.9rem; margin-top:16px; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .empty { border:1px dashed var(--gray-300); border-radius:var(--radius); padding:22px; color:var(--gray-400); font-size:.88rem; text-align:center; }
+  .rules { font-size:.8rem; color:var(--gray-500); margin-top:16px; padding-top:12px; border-top:1px dashed var(--gray-300); }
+  .rules li { margin-left:18px; margin-bottom:4px; }
+  .footer-note { text-align:center; font-size:.75rem; color:var(--gray-400); margin-top:10px; }
+  .warn { background:var(--amber-bg); border:1px solid var(--amber-border); color:var(--amber-text); font-size:.8rem; border-radius:7px; padding:8px 10px; margin-top:10px; display:none; }
+  .err { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:.8rem; border-radius:7px; padding:8px 10px; margin-top:10px; display:none; }
+
+  .draft-head { gap:8px; flex-wrap:wrap; }
+  [hidden] { display:none !important; }
+  @media (max-width:480px){ .row { grid-template-columns:1fr; } }
+</style>
+<style>
+.workflow{max-width:1068px;margin:24px auto;padding:24px}.workflow h2{font-size:.8rem;color:var(--violet)}.flow-intro{font-size:1.4rem;font-weight:750;margin:4px 0 8px}.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px;min-width:0}.flow-grid>div{min-width:0}.workflow h3{font-size:.95rem;margin:12px 0 8px}.flow-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.workflow input[type=file]{width:100%;font:inherit;font-size:.85rem;padding:10px;border:1px dashed var(--gray-300);border-radius:7px}.preview-scroll{overflow:auto;max-height:300px;margin:16px 0;border:1px solid var(--gray-200);border-radius:7px}.workflow table{border-collapse:collapse;font-size:.75rem;width:100%}.workflow th,.workflow td{border-bottom:1px solid var(--gray-200);padding:7px;text-align:left;min-width:90px;max-width:260px;overflow-wrap:anywhere}.workflow caption{text-align:left;padding:8px;font-weight:600;background:var(--pearl)}.workflow th{background:var(--violet-tint)}.workflow details{margin:10px 0}.workflow summary{cursor:pointer;font-size:.8rem;color:var(--violet-dark)}.workflow code{font-size:.8rem;overflow-wrap:anywhere}.workflow #listOutput{border-top:1px solid var(--gray-200);margin-top:24px;padding-top:16px}.workflow #leadStatus{margin-top:12px}.workflow .draft-body{overflow-wrap:anywhere}.workflow #listTemplate{min-height:225px}@media(max-width:1100px){.workflow{margin:20px 16px}}@media(max-width:760px){.flow-grid{grid-template-columns:1fr;gap:12px}.workflow{padding:18px}.flow-intro{font-size:1.2rem}}
+</style>
+<style>
+/* Vaslix tool look: matches vaslix.com (lavender, big bold type, italic accent, pill buttons) */
+:root{--violet:#5b3df5;--violet-dark:#4a2fd6;--violet-tint:#efeaff;--pearl:#f6f5fb;--ink:#110e24;--radius:18px}
+body{background:radial-gradient(1100px 520px at 70% -120px,#e6e0ff 0%,rgba(230,224,255,0) 70%),linear-gradient(#f7f5ff,#fbfaff 420px,#fff);background-repeat:no-repeat;background-color:#fbfaff;font-size:16px}
+.vx-top{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vx-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.vx-brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--violet);color:#fff;font-style:normal;font-size:1rem}
+.vx-top a.vx-pill{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;font-size:.85rem;font-weight:600}
+.vx-hero{background:none!important;border:0!important;max-width:820px;margin:18px auto 8px;padding:0 20px;text-align:center}
+.vx-hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;color:var(--ink)}
+.vx-hero h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;color:var(--violet)}
+.vx-hero p{margin:14px auto 0;max-width:600px;color:#5c5873;font-size:1.05rem;line-height:1.55}
+.vx-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:1100px;margin:26px auto 8px;padding:0 16px}
+.vx-tab{border:1px solid #d9d2fb;background:#fff;color:var(--ink);border-radius:999px;padding:12px 22px;font:inherit;font-size:.95rem;font-weight:650;cursor:pointer;transition:.15s}
+.vx-tab:hover{border-color:var(--violet)}
+.vx-tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vx-note{max-width:900px;margin:6px auto 0;padding:0 20px;text-align:center;font-size:.78rem;color:#7a7691}
+.vx-note a{color:var(--violet-dark)}
+.card{border-radius:var(--radius);border:1px solid #ece8fb;box-shadow:0 8px 30px rgba(70,50,170,.06);padding:26px}
+.card h2{font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:750;margin-bottom:6px}
+.card .hint,.hint{font-size:.85rem;color:#6b6880}
+label{font-size:.9rem;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=password],textarea,select{padding:13px 14px;border-radius:12px;border:1px solid #d9d5ee;font-size:1rem}
+textarea{min-height:84px}
+.btn{padding:9px 18px;font-size:.88rem}
+.btn.big{padding:15px;font-size:1.02rem;border-radius:999px;margin-top:22px}
+.btn.ghost{border-color:#cfc6fb}
+.vx-panel[hidden]{display:none!important}
+main.vx-panel,.vx-panel.workflow{margin-top:16px}
+.workflow{max-width:1068px}
+.vx-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.flow-intro{font-size:1.5rem;letter-spacing:-.02em}
+.workflow>h2{display:none}
+.draft{border-radius:14px}
+.empty{border-radius:14px;padding:34px 20px}
+.vx-more{margin-top:12px}
+.vx-more>summary{cursor:pointer;font-size:.85rem;color:var(--violet-dark);font-weight:600}
+.vx-foot{max-width:760px;margin:34px auto 0;padding:0 18px}
+@media(max-width:560px){.card{padding:18px}.vx-tab{padding:10px 16px;font-size:.88rem}}
+</style></head>
+<body>
+<div class="vx-top"><a class="vx-brand" href="https://vaslix.com/"><i>V</i>Vaslix</a><a class="vx-pill" href="https://vaslix.com/">Visit vaslix.com</a></div>
+<header class="vx-hero"><h1>Sales messages that <em>sound human.</em></h1><p>Free tool. Tell us about your offer and who you are writing to, and get a draft you can edit. It never sends anything for you.</p></header>
+<div class="vx-tabs" role="tablist" aria-label="What do you want to do?"><button class="vx-tab" role="tab" id="tab-write" data-p="write" aria-selected="true">Write a message</button><button class="vx-tab" role="tab" id="tab-list" data-p="list" aria-selected="false">Draft for a lead list</button><button class="vx-tab" role="tab" id="tab-research" data-p="research" aria-selected="false">Find a market</button></div>
+<p class="vx-note">Free tool by Vaslix &middot; Never sends anything &middot; Spreadsheet drafts stay in your browser; research uses Tavily and Google Gemini; the separate AI writer uses Google Gemini &middot; <a href="/warmup">Mailbox Warm-up Manager</a></p>
+
+<section class="workflow card vx-panel" data-panel="research" hidden aria-labelledby="researchHeading">
+  <h2 id="researchHeading">1. Research your offer and market</h2>
+  <p class="flow-intro">Find a promising starting market, with evidence to check.</p>
+  <details class="vx-more"><summary>How your data is used, and limits</summary><p class="hint">Live Tavily search excerpts are compared by Google Gemini. Your offer, keyword and region go to Tavily and Google, not your spreadsheet. Do not enter private or sensitive data. The shared free allowance can run out, with no paid fallback. Evidence may be old, incomplete or promotional. A best market may remain unproven.</p></details>
+  <form id="researchForm">
+    <label for="researchOffer">What do you offer, and what problem does it solve?</label>
+    <textarea id="researchOffer" minlength="8" maxlength="1200" required placeholder="I build simple online catalogs for small showrooms so buyers can browse products before asking for a quote."></textarea>
+    <div class="row"><div><label for="researchKeyword">Search keyword</label><input type="text" id="researchKeyword" minlength="3" maxlength="120" required placeholder="online catalog for showrooms"></div><div><label for="researchRegion">Target region (optional)</label><input type="text" id="researchRegion" maxlength="100" placeholder="India, or a specific city / country"></div></div>
+    <p class="hint"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="researchTerms" required style="width:auto;margin-top:5px"> <span>I am 18 or older. I will use research only for lawful market analysis, not contact harvesting, prospect lists or unsolicited campaigns, and follow the <a href="https://www.tavily.com/acceptable-use-policy" target="_blank" rel="noopener noreferrer">acceptable-use policy</a>. Research requests use up to three basic search credits from the shared 1,000-credit monthly free allowance.</span></label></p><div class="flow-actions"><button class="btn big" id="researchRun" type="submit">Research starting markets</button><button class="btn ghost" id="researchClear" type="button">Clear research</button></div>
+  </form>
+  <p id="researchStatus" role="status" class="hint"></p><div id="researchError" class="err" role="alert"></div>
+  <section id="researchOutput" hidden aria-label="Market research results">
+    <p id="researchTime" class="hint"></p><div id="researchAnswer" style="white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere"></div>
+    <h3>Sources, open these before choosing a niche</h3><ol id="researchSources"></ol>
+    <details><summary>Searches used</summary><ul id="researchQueries"></ul></details>
+    <div id="researchSuggestions"></div><p id="researchLimits" class="hint"></p>
+    <div class="flow-actions"><button class="btn ghost" id="researchCopy" type="button">Copy research and sources</button><button class="btn ghost" id="researchUse" type="button">Use this offer in my lead template</button></div>
+    <p class="hint">Research does not collect contacts, create prospect lists, write campaigns or add claims to spreadsheet rows. The separate drafting tools below use only data you supply. Use them only where you have a lawful basis and the recipient expects your message.</p>
+  </section>
+</section>
+
+<section class="workflow card vx-panel" data-panel="list" hidden aria-labelledby="listHeading">
+  <h2 id="listHeading">2. Spreadsheet to personalized drafts</h2>
+  <p class="flow-intro">Your lead list. Your template. A separate, copy-ready draft for every row.</p>
+  <details class="vx-more"><summary>Privacy</summary><p class="hint">Excel and CSV files are read only in this browser. This list feature does not upload your file or call AI. It never sends messages. The separate AI writer below still works as before.</p></details>
+  <div class="flow-grid">
+    <div>
+      <h3>1. Upload your lead list</h3>
+      <label for="leadFile">Excel (.xlsx / .xls) or CSV, up to 5 MB</label>
+      <input id="leadFile" type="file" accept=".xlsx,.xls,.csv">
+      <p class="hint">First non-empty row must contain column headings. Up to 1,000 leads and 40 columns. No macros or formulas are run.</p>
+      <div class="flow-actions"><button class="btn ghost" id="leadExample" type="button">Try a fictional lead list</button><button class="btn ghost" id="leadClear" type="button">Clear list and drafts</button></div>
+      <div id="leadStatus" role="status" class="hint"></div>
+      <div id="sheetSelectWrap" hidden><label for="sheetSelect">Worksheet</label><select id="sheetSelect"></select></div>
+      <div id="leadMapping" hidden>
+        <h3>2. Match your columns</h3>
+        <p class="hint">Check these matches before drafting. You can use any other column through its numbered placeholder.</p>
+        <div class="row"><div><label for="mapName">First name</label><select id="mapName"></select></div><div><label for="mapCompany">Company</label><select id="mapCompany"></select></div></div>
+        <div class="row"><div><label for="mapObservation">Real observation / relevant detail</label><select id="mapObservation"></select></div><div><label for="mapEmail">Email (for your export only)</label><select id="mapEmail"></select></div></div>
+        <div class="preview-scroll"><table id="leadPreview"><caption>First 5 data rows, check the headings and values</caption><thead></thead><tbody></tbody></table></div>
+        <details><summary>All column placeholders</summary><div id="leadTokens" class="hint"></div></details>
+      </div>
+    </div>
+    <div>
+      <h3>3. Write your template</h3>
+      <label for="listOffer">Your offer</label><textarea id="listOffer" placeholder="I build simple online catalogs for local showrooms."></textarea>
+      <label for="listSender">Your name / sign-off</label><input id="listSender" type="text" maxlength="300" placeholder="Your real name">
+      <label for="listSubject">Email subject (optional, leave blank for WhatsApp / Instagram)</label><input id="listSubject" type="text" maxlength="300" value="A quick idea for {{company}}">
+      <label for="listTemplate">Message template</label><textarea id="listTemplate" rows="9" spellcheck="true">Hi {{first_name}},
+
+I noticed {{observation}} at {{company}}.
+
+{{offer}}
+
+Would this be useful for your team?
+
+{{sender}}</textarea>
+      <p class="hint">Placeholders: <code>{{first_name}}</code>, <code>{{company}}</code>, <code>{{observation}}</code>, <code>{{offer}}</code>, <code>{{sender}}</code>, or a numbered column such as <code>{{column_1}}</code>. No facts are guessed. A row with a missing required value is held for review.</p>
+      <p class="hint">Only contact people you have a valid reason and permission to message. For marketing email, add your real business identity, postal address and a working opt-out where required. Respect opt-outs and platform rules.</p>
+      <button class="btn big" id="listGenerate" type="button" disabled>Make per-lead drafts</button>
+      <div id="listError" class="err" role="alert"></div>
+    </div>
+  </div>
+  <section id="listOutput" hidden aria-labelledby="listOutputHeading">
+    <h3 id="listOutputHeading">4. Review and copy</h3>
+    <p id="listSummary" class="hint" role="status"></p>
+    <div class="flow-actions"><button class="btn ghost" id="listCopyAll" type="button">Copy all ready drafts</button><button class="btn ghost" id="listExport" type="button">Download draft CSV</button></div>
+    <p class="hint">CSV includes ready drafts and rows needing review, clearly labeled. It is a draft export, not a sending list. Nothing is sent.</p>
+    <div id="listDrafts"></div>
+    <button class="btn ghost" id="listMore" type="button" hidden>Show next 25 rows</button>
+  </section>
+</section>
+
+<main id="app" class="vx-panel" data-panel="write">
+  <div>
+    <div class="card">
+      <h2>Choose your channel</h2>
+      <label for="channel">Where will you use this draft?</label>
+      <select id="channel">
+        <option value="email">Email</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="instagram">Instagram DM</option>
+      </select>
+      <div class="vx-actions"><button type="button" class="btn" id="fillExample">Fill example answers</button><button type="button" class="btn ghost" id="clearSaved">Clear saved answers</button></div>
+      <p class="hint">Answers are saved in this browser and sent to Google Gemini when you write a draft. Avoid confidential information.</p>
+      <p class="hint" id="channelHint" style="margin-top:8px">Email with a first message and two optional follow-ups. Nothing is sent.</p>
+      <h2 style="margin-top:18px">The prospect</h2>
+      <div class="hint">Relevance beats clever writing. One real, specific reason you picked this person, right now.</div>
+      <div class="row">
+        <div><label for="pname">First name</label><input type="text" id="pname" placeholder="e.g. Priya"></div>
+        <div><label for="pcompany">Company</label><input type="text" id="pcompany" placeholder="e.g. Northwind Health"></div>
+      </div>
+      <label for="trigger">Why now (the intent signal)</label>
+      <select id="trigger">
+        <option value="">Pick one...</option>
+        <option value="hiring">They are hiring (growth, team stretched)</option>
+        <option value="role">Someone started a new role (first-90-days change)</option>
+        <option value="funding">They raised funds recently</option>
+        <option value="engaged">They engaged with my content</option>
+        <option value="other">Something else I noticed</option>
+      </select>
+      <label for="noticed">What you noticed (the honest reason for writing now)</label>
+      <textarea id="noticed" placeholder="e.g. you are hiring two support reps, which usually means the team is stretched"></textarea>
+      <label for="care">What they likely care about most (their motivation, not your pitch)</label>
+      <textarea id="care" placeholder="e.g. keeping response times fast while the team is stretched"></textarea>
+      <label for="objection">The objection they are most likely to have</label>
+      <textarea id="objection" placeholder="e.g. no budget for new tools this quarter"></textarea>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>Your side</h2>
+      <label for="service">What you do, in one line</label>
+      <input type="text" id="service" placeholder="e.g. I build small automation tools for clinics">
+      <label for="outcome">The outcome for them</label>
+      <textarea id="outcome" placeholder="e.g. cut the manual admin work your new hires would otherwise absorb"></textarea>
+      <label for="proof">One true proof point (optional - only if real)</label>
+      <input type="text" id="proof" placeholder="e.g. one specific, true result from your own work - leave empty if unsure">
+      <div class="row">
+        <div><label for="ask">Your ask</label>
+          <select id="ask">
+            <option value="Worth a short chat?">Worth a short chat?</option>
+            <option value="Open to a quick reply either way?">Open to a quick reply either way?</option>
+            <option value="Want me to send a one-page outline?">Want me to send a one-page outline?</option>
+          </select>
+        </div>
+        <div><label for="yname">Your first name</label><input type="text" id="yname" placeholder="e.g. Aisha"></div>
+      </div>
+      <label for="urgency">Honest urgency reason (optional - only if genuinely true)</label>
+      <input type="text" id="urgency" placeholder="e.g. I take two new clinic projects per month - never a fake deadline">
+    </div>
+
+    <div class="card" id="senderDetails" style="margin-top:20px">
+      <h2>Your sender details</h2>
+      <div class="hint">Marketing email rules in many countries (for example CAN-SPAM in the US) require your real identity, a postal address and a working way to opt out. These go into your signature block. Saved in this browser and sent to Google Gemini when you generate. Avoid confidential information.</div>
+      <div class="row">
+        <div><label for="biz">Your business or full name</label><input type="text" id="biz" placeholder="e.g. Aisha Khan, Bright Pixel Studio"></div>
+        <div><label for="email">Your email address</label><input type="text" id="email" placeholder="e.g. you@yourbusiness.com"></div>
+      </div>
+      <label for="addr">Your postal address</label>
+      <input type="text" id="addr" placeholder="e.g. street, city, postal code, country">
+      <div class="warn" id="addrWarn">Add your postal address above - marketing email rules in many countries require a valid sender address in each email.</div>
+      <ul class="rules">
+        <li>One honest observation per email - no fake compliments, no invented claims.</li>
+        <li>Follow-ups go as replies in the same thread, never with a fake "Re:".</li>
+        <li>Stop after the last follow-up. No means no.</li>
+        <li>AI writes the first draft from your answers - review and edit every line before sending.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>What would you like to write?</h2>
+      <div class="hint" id="modeHint">Finished the questions? Choose your draft below.</div>
+      <label for="draftMode" id="draftModeLabel">Draft type</label>
+      <select id="draftMode">
+        <option value="sequence">First email + 2 follow-ups</option>
+        <option value="followups">Follow-ups only</option>
+      </select>
+      <div id="followupContext" hidden>
+        <label for="previousEmail">The email you already sent</label>
+        <textarea id="previousEmail" maxlength="3500" style="min-height:130px" placeholder="Paste your original email here. Remove any confidential details first."></textarea>
+        <p class="hint">For a prospect who has not replied. Do not follow up if they said no, opted out, or asked you to stop. This email is sent to Google Gemini for drafting, but is not saved in this browser.</p>
+      </div>
+      <button class="btn big" id="genBtn">Write email + follow-ups</button>
+      <div class="err" id="genErr" role="alert"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>Your drafts</h2>
+      <div class="hint" id="outputHint">Written by AI from your own answers. Review and edit every line before sending - nothing is ever sent from here. Follow-up timings are suggestions, not a sending schedule.</div>
+      <div id="out" style="margin-top:14px"><div class="empty">Answer the questions, choose your draft type below them, then press the write button.</div></div>
+      <div class="footer-note">Made with the free Vaslix Sales Message Writer · AI drafts by Google Gemini · Approx. 5 requests per minute per IP; shared free quota may run out.</div>
+    </div>
+  </div>
+</main>
+
+<div class="vx-foot" style="font:13px system-ui,sans-serif;color:#6b6880;text-align:center;margin-top:28px">Free tool by <a href="https://vaslix.com" style="color:#5b3df5;font-weight:600">Vaslix</a> · more at <a href="https://vaslix.com" style="color:#5b3df5">vaslix.com</a></div><p style="text-align:center;font:12px system-ui,sans-serif;color:#6b6880;margin:0 0 18px;padding:0 16px">Separate from the AI processing described above: Vaslix counts visits and completed uses, and records which website sent each visit (the site name only, such as google or pinterest, never the full link). With each completed use, a random browser ID is sent so uses can be counted per browser; the server stores only a scrambled (hashed) version of that ID to group the counts. This analytics never stores your name, email, IP address, searches, lead lists or any of your text.</p>
+
+<script>
+(function(){
+  var ids=["urgency","pname","trigger","noticed","care","objection","service","outcome","proof","ask","yname","biz","email","addr","pcompany"];
+  var els={}; ids.forEach(function(id){ els[id]=document.getElementById(id); });
+  var KEY="vaslix-sales-writer-ai-v1";
+  function save(){ var d={}; ids.forEach(function(id){ d[id]=els[id].value; }); try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+  function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||"{}"); ids.forEach(function(id){ if(d[id]) els[id].value=d[id]; }); }catch(e){} }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  var genBtn=document.getElementById("genBtn"),
+      genErr=document.getElementById("genErr"), out=document.getElementById("out");
+  try { localStorage.removeItem("vaslix-sales-writer-token"); } catch(e) {}
+
+  var mode=document.getElementById("draftMode"), previous=document.getElementById("previousEmail");
+  var channel=document.getElementById("channel");
+  function isSocial(){ return channel.value!=="email"; }
+  function updateChannel(){
+    var social=isSocial(), name=channel.value==="whatsapp" ? "WhatsApp" : "Instagram DM";
+    document.getElementById("senderDetails").hidden=social;
+    ["trigger","care","objection","proof","urgency"].forEach(function(id){
+      els[id].hidden=social;
+      document.querySelector('label[for="'+id+'"]').hidden=social;
+    });
+    mode.hidden=social;
+    document.getElementById("draftModeLabel").hidden=social;
+    document.getElementById("followupContext").hidden=social || mode.value!=="followups";
+    document.getElementById("addrWarn").style.display="none";
+    document.getElementById("channelHint").textContent=social ? "One simple "+name+" draft, not an automated campaign. Add what you do and one honest reason to message; the other details are optional." : "Email with a first message and two optional follow-ups. Nothing is sent.";
+    document.getElementById("modeHint").textContent=social ? "A short, natural message with one easy question. No subject line or email-style footer. Only contact people you have a valid reason and permission to message. Respect platform rules and stop if asked." : "Finished the questions? Choose your draft below.";
+    document.getElementById("outputHint").textContent=social ? "One AI-written message. Review and edit it before copying. This tool does not connect to WhatsApp or Instagram and never sends messages." : "Written by AI from your own answers. Review and edit every line before sending - nothing is ever sent from here. Follow-up timings are suggestions, not a sending schedule.";
+    if(!genBtn.disabled) genBtn.textContent=buttonLabel();
+    genErr.style.display="none";
+    out.innerHTML="";
+    var empty=document.createElement("div"); empty.className="empty";
+    empty.textContent=social ? "Add your details, then write a simple "+name+" message." : "Answer the questions, choose your draft type below them, then press the write button.";
+    out.appendChild(empty);
+  }
+  channel.addEventListener("change",updateChannel);
+  document.getElementById("fillExample").addEventListener("click",function(){
+    var ex={urgency:"",pname:"Aarav",pcompany:"Mehta Ceramics (fictional example)",trigger:"They just opened a second showroom.",noticed:"Their showroom has no online catalog, so out-of-town buyers cannot browse first.",care:"Getting more repeat orders from existing buyers.",objection:"No time to learn a new system.",service:"I build simple online catalogs for local showrooms.",outcome:"More repeat orders without hiring extra staff.",proof:"",ask:"Worth a 10 minute chat?",yname:"Demo",biz:"Demo Web Studio (fictional)",email:"demo@example.com",addr:"12 Example Road, Demo Nagar, Kanpur 208001"};
+    ids.forEach(function(id){ els[id].value=ex[id]||""; });
+    previous.value="";
+    save();
+    genErr.style.display="none";
+    out.innerHTML="";
+    var note=document.createElement("div"); note.className="empty";
+    note.textContent="Example answers filled (fully fictional, nothing sent anywhere). Press the write button to test.";
+    out.appendChild(note);
+    genBtn.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  document.getElementById("clearSaved").addEventListener("click",function(){
+    ids.forEach(function(id){ els[id].value=id==="ask" ? els[id].options[0].value : ""; });
+    previous.value="";
+    try{localStorage.removeItem(KEY);}catch(e){}
+    updateChannel();
+  });
+  function buttonLabel(){ if(isSocial()) return "Write "+(channel.value==="whatsapp" ? "WhatsApp" : "Instagram")+" message"; return mode.value==="followups" ? "Write my follow-ups" : "Write email + follow-ups"; }
+  mode.addEventListener("change",function(){
+    document.getElementById("followupContext").hidden=isSocial() || mode.value!=="followups";
+    if(!genBtn.disabled) genBtn.textContent=buttonLabel();
+    genErr.style.display="none";
+  });
+  function renderDrafts(data,selectedMode,selectedChannel){
+    out.innerHTML="";
+    var social=selectedChannel!=="email";
+    var drafts=selectedMode==="followups" ? [] : [["First email","suggested: today",data.subject,data.first]];
+    drafts.push(["Follow-up 1","suggested: 3 days after first email","",data.followup1],
+      ["Follow-up 2","suggested: 7 days after first email","",data.followup2]);
+    if(social) drafts=[[(selectedChannel==="whatsapp" ? "WhatsApp message" : "Instagram DM"),"Review before sending","",data.message]];
+    drafts.forEach(function(d){
+      var box=document.createElement("div"); box.className="draft";
+      var head=document.createElement("div"); head.className="draft-head";
+      head.innerHTML="<span>"+d[0]+"</span><span class='when'>"+d[1]+"</span>";
+      var body=document.createElement("div"); body.className="draft-body";
+      body.innerHTML=(social ? "" : d[2] ? "<b>Subject: "+esc(d[2])+"</b>\n\n" : "<b>Reply in the original thread. No new subject.</b>\n\n")+esc(d[3]||"");
+      var btn=document.createElement("button"); btn.className="btn ghost"; btn.textContent="Copy";
+      btn.style.margin="0 12px 12px";
+      btn.addEventListener("click", function(){
+        var txt=(d[2] ? "Subject: "+d[2]+"\n\n" : "")+(d[3]||"");
+        if(!navigator.clipboard){ btn.textContent="Select text to copy"; return; }
+        navigator.clipboard.writeText(txt).then(function(){
+          btn.textContent="Copied"; setTimeout(function(){ btn.textContent="Copy"; },1500);
+        }).catch(function(){ btn.textContent="Select text to copy"; });
+      });
+      box.appendChild(head); box.appendChild(body); box.appendChild(btn); out.appendChild(box);
+    });
+  }
+
+  genBtn.addEventListener("click", function(){
+    save();
+    genErr.style.display="none";
+    var selectedChannel=channel.value;
+    var selectedMode=selectedChannel==="email" ? mode.value : "message";
+    if(selectedMode==="message" && (!els.service.value.trim() || !els.noticed.value.trim())){
+      genErr.textContent="Add what you do and one honest reason for messaging this person.";
+      genErr.style.display="block"; (!els.noticed.value.trim() ? els.noticed : els.service).focus(); return;
+    }
+    if(selectedMode==="followups" && !previous.value.trim()){
+      genErr.textContent="Paste the email you already sent so the follow-ups fit the original conversation.";
+      genErr.style.display="block"; previous.focus(); return;
+    }
+    if(selectedChannel==="email" && !els.addr.value.trim()){ document.getElementById("addrWarn").style.display="block"; }
+    else { document.getElementById("addrWarn").style.display="none"; }
+    out.textContent="Writing a new draft... Nothing has been sent.";
+    genBtn.disabled=true; mode.disabled=true; channel.disabled=true; genBtn.textContent="Writing...";
+    var intake={}; ids.forEach(function(id){ intake[id]=els[id].value; });
+    fetch("/api/generate", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ intake:(selectedChannel==="email" ? intake : Object.fromEntries(Object.entries(intake).filter(function(entry){return ["pname","pcompany","noticed","service","outcome","yname","ask"].indexOf(entry[0])!==-1;}))), channel:selectedChannel, mode:selectedMode, previousEmail:selectedMode==="followups" ? previous.value.trim() : "" })
+    }).then(async function(r){
+      var data; try { data=await r.json(); } catch(ignore) { data={}; }
+      if(!r.ok){
+        var reason=typeof data.error==="string" ? data.error : "";
+        if(r.status===429 && reason==="provider quota or rate limit") throw new Error("Google Gemini's shared free allowance is busy or exhausted. Try later. No paid fallback is used. Your answers are saved.");
+        if(r.status===429) throw new Error("Too many drafts from this connection. Wait one minute, then try again. Your answers are saved.");
+        if(r.status===504 || reason==="generation timed out") throw new Error("Google Gemini took too long to answer. Your answers are saved. You can try again; nothing was sent.");
+        if(reason==="provider temporarily busy") throw new Error("Google Gemini is temporarily busy. Try later. Your answers are saved; nothing was sent.");
+        if(reason==="incomplete generation, please try again") throw new Error("Google Gemini returned an incomplete draft. Please try again. Your answers are saved.");
+        throw new Error("The AI writer could not connect or complete this draft. Your answers are saved. Try later; nothing was sent.");
+      }
+      return data;
+    }).then(function(data){
+      genBtn.disabled=false; mode.disabled=false; channel.disabled=false; genBtn.textContent=buttonLabel();
+      renderDrafts(data,selectedMode,selectedChannel);
+      if(window.vaslixUse){ window.vaslixUse(); }
+      out.scrollIntoView({behavior:"smooth",block:"start"});
+    }).catch(function(e){
+      genBtn.disabled=false; mode.disabled=false; channel.disabled=false; genBtn.textContent=buttonLabel();
+      out.textContent="No new draft was created. Your answers are still saved.";
+      if(e.message!=="gate"){ genErr.textContent=e.message; genErr.style.display="block"; }
+    });
+  });
+
+  ids.forEach(function(id){ els[id].addEventListener("input", save); });
+
+  load();
+})();
+</script>
+<script>
+// Vaslix owner dashboard counter: one anonymous view per page load, plus a
+// "use" when a draft is successfully generated. No text, prompts or output
+// content are sent - only the app id and the event kind. Use pings also
+// carry a random anonymous browser ID (created here, stored only in this
+// browser's localStorage) so the owner can see use counts per browser. It
+// is not a login, name or email, and the server stores only a salted hash.
+(function(){
+  var ENDPOINT="https://owner.vaslix.com/api/track?app=sales";
+  var vslSrc="";
+  try{
+    var q=new URLSearchParams(location.search),t=(q.get("utm_source")||q.get("ref")||"").toLowerCase().replace(/[^a-z0-9.-]/g,"").slice(0,40);
+    if(t){vslSrc="utm:"+t;}else if(!document.referrer){vslSrc="direct";}else{vslSrc=new URL(document.referrer).hostname.toLowerCase().slice(0,60);}
+  }catch(e){vslSrc="";}
+  try{ navigator.sendBeacon(ENDPOINT+"&kind=view"+(vslSrc?"&s="+encodeURIComponent(vslSrc):""), new Blob([],{type:"text/plain"})); }catch(e){}
+  window.vaslixUse=function(){
+    try{
+      var uid="";
+      try{
+        uid=localStorage.getItem("vaslix_uid")||"";
+        if(!/^[A-Za-z0-9-]{8,64}$/.test(uid)){
+          uid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("u"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+          localStorage.setItem("vaslix_uid",uid);
+        }
+      }catch(e){ uid=""; }
+      navigator.sendBeacon(ENDPOINT+"&kind=use"+(uid?"&u="+encodeURIComponent(uid):""), new Blob([],{type:"text/plain"}));
+    }catch(e){}
+  };
+})();
+</script>
+<style>#vxrel{position:fixed;right:14px;bottom:14px;z-index:9990;width:300px;max-width:calc(100vw - 28px);background:#fff;border:1px solid #e5e1f5;border-radius:12px;box-shadow:0 10px 28px rgba(46,30,120,.16);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:none}#vxrel .vh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 2px}#vxrel .vt{font-size:11px;font-weight:700;letter-spacing:.6px;color:#5b3df5}#vxrel .vx{border:0;background:none;font-size:17px;line-height:1;color:#8b87a0;cursor:pointer;padding:2px 4px}#vxrel .vp{margin:0;padding:0 12px 2px;font-size:12.5px;color:#6b6880}#vxrel a{display:block;margin:6px 10px 8px;padding:8px 10px;border-radius:8px;background:#f6f4ff;text-decoration:none;color:#221d3d;font-size:13px;line-height:1.35}#vxrel a b{display:block;color:#4a2fd6}#vxrel a:hover{background:#efeaff}@media(max-width:480px){#vxrel{left:14px;right:14px;bottom:12px;width:auto}}</style><div id="vxrel" role="dialog" aria-label="More free Vaslix tools"><div class="vh"><span class="vt">MORE FREE VASLIX TOOLS</span><button type="button" class="vx" aria-label="Close">&times;</button></div><p class="vp">Goes well with this one:</p><a href="https://outreach.vaslix.com/"><b>Outreach Email Drafter</b>Write a simple first outreach email.</a><a href="https://invoice.vaslix.com/"><b>Invoice Generator</b>Clean invoices with your logo, ready to print.</a></div><script>(function(){try{if(window.localStorage&&localStorage.getItem("vxrel-hide")==="1")return;var d=document.getElementById("vxrel");setTimeout(function(){d.style.display="block"},2500);d.querySelector(".vx").addEventListener("click",function(){d.style.display="none";try{localStorage.setItem("vxrel-hide","1")}catch(e){}})}catch(e){}})();</script><script>(function(){var tabs=[].slice.call(document.querySelectorAll('.vx-tab')),panels=[].slice.call(document.querySelectorAll('.vx-panel'));function show(n){if(!n)n='write';tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.p===n?'true':'false')});panels.forEach(function(p){p.hidden=p.dataset.panel!==n})}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.p);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){}})});
+var h=(location.hash||'').slice(1);show(['write','list','research'].indexOf(h)>-1?h:'write');
+document.getElementById('researchUse').addEventListener('click',function(){show('list')});})();</script>
+<script src="/vendor/xlsx.full.min.js"></script><script src="/lead-list.js"></script><script src="/market-research.js"></script></body>
+</html>
+
+<!-- sales-channels-v4-cloudflare -->
